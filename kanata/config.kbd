@@ -1,0 +1,52 @@
+(defcfg
+  process-unmapped-keys yes
+  concurrent-tap-hold yes
+)
+
+(defalias
+  ;; Home row modes
+  vim (layer-toggle nav)
+  fC (tap-hold 300 200 f rctrl)
+  dW (tap-hold 300 250 d ralt)
+  sA (tap-hold 300 300 s rmet)
+  
+  jC (tap-hold 400 200 j lctrl)      
+  kW (tap-hold 400 250 k lalt)
+  lA (tap-hold 300 300 l lmet)
+
+  ;; One shot shift
+  olsft (one-shot 2000 lsft)
+  orsft (one-shot 2000 rsft)
+
+  ;; Navigation + symbol + number layer
+  sLayer (tap-hold 300 200 spc @vim)
+)
+
+(defsrc
+  tab    q    w    e    r    t    y    u    i    o    p
+         a    s    d    f    g    h    j    k    l    ;  
+         lsft   z    x    c    v    b    n    m    rsft
+					 spc 
+)
+
+(deflayer base
+  tab    q    w    e    r    t    y    u    i    o    p
+	     a    @sA  @dW  @fC  g    h    @jC  @kW  @lA  ; 
+	     @olsft   z    x    c    v    b    n    m @orsft
+						 @sLayer 
+)
+
+(deflayer nav
+  grv    1    2    3    4    5    6    7    8    9    0
+	     home @sA  @dW  @fC  end  left down up right  ;
+		@olsft  z    =    -    del    \    [    ] @orsft
+					  spc
+
+)
+;; jk for esc
+(defchordsv2
+  ;; (participating-keys1) action1 timeout1 release-behaviour1 (disabled-layers1)
+  (j k) esc 35 first-release ()
+  (h j) tab 35 first-release ()
+  (, .) grv 100 first-release ()
+)
